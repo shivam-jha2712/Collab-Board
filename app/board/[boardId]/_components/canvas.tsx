@@ -568,9 +568,11 @@ export const Canvas = ({ boardId }: CanvasProps) => {
 
   return (
     // Board Color : TODO : Create dots in the background as grid
-    <main className="h-full w-full relative touch-none">
-      <Info boardId={boardId} />
-      <Participants />
+    <main className="editor-canvas relative h-full w-full overflow-hidden">
+      <div className="pointer-events-none absolute inset-x-2 top-2 z-20 flex items-start justify-between gap-2 sm:inset-x-4 sm:top-4 [&>*]:pointer-events-auto">
+        <Info boardId={boardId} />
+        <Participants />
+      </div>
       <Toolbar
         canvasState={canvasState}
         setCanvasState={setCanvasState}
@@ -579,17 +581,10 @@ export const Canvas = ({ boardId }: CanvasProps) => {
         undo={history.undo}
         redo={history.redo}
       />
-
-      {/*
-// This is just for the sake of keeping colors upfront and not being selected on tool selection and this is from color-picker-2
-*/}
-        <ColorPicker onChange={setFill} />
-      {/* <div className="absolute top-[93%] -translate-y-[50%] -translate-x-[-25%]
-      flex flex-col items-center justify-center gap-y-4 dark:text-black">
-      </div> */}
+      <ColorPicker onChange={setFill} />
 
       <Hint label="Switch Theme">
-        <div className="fixed z-10 bottom-2 left-2 flex items-center justify-center">
+        <div className="absolute bottom-2 left-2 z-20 flex sm:bottom-4 sm:left-4">
           <ModeToggle />
         </div>
       </Hint>
@@ -601,7 +596,7 @@ export const Canvas = ({ boardId }: CanvasProps) => {
       <SelectionTools camera={camera} setLastUsedColor={setLastUsedColor} />
 
       <svg
-        className="h-[100vh] w-[100vw]"
+        className="block h-full w-full touch-none"
         // onWheel={onZoom}
         onWheel={onWheel}
         onPointerMove={onPointerMove}
@@ -631,7 +626,7 @@ export const Canvas = ({ boardId }: CanvasProps) => {
           {canvasState.mode === CanvasMode.SelectionNet &&
             canvasState.current != null && (
               <rect
-                className="fill-blue-500/5 stroke-blue-500 stroke-1"
+                className="fill-primary/10 stroke-primary stroke-1"
                 x={Math.min(canvasState.origin.x, canvasState.current.x)}
                 y={Math.min(canvasState.origin.y, canvasState.current.y)}
                 width={Math.abs(canvasState.origin.x - canvasState.current.x)}

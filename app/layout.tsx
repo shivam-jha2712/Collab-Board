@@ -1,100 +1,30 @@
-
-
 import type { Metadata } from "next";
-// import { Inter } from "next/font/google";
+import { ClerkProvider } from "@clerk/nextjs";
 import { DM_Sans } from "next/font/google";
-import "./globals.css";
-import { ConvexClientProvider } from "@/providers/convex-client-provider";
-
-import { Toaster } from "@/components/ui/sonner";
-import { ModalProvider } from "@/providers/modal-provider";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ThemeProvider } from "@/providers/theme-provider";
+import { clerkAppearance } from "@/lib/clerk-appearance";
+import "./globals.css";
 
-import { SpeedInsights } from "@vercel/speed-insights/next"
-
-const inter = DM_Sans({ subsets: ["latin"] });
+const font = DM_Sans({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "COLLAB BOARD",
-  description: "COLLAB BOARD - Next.js Project by Shivam jha",
+  title: "Collab Board",
+  description: "A real-time whiteboard for team brainstorming, planning, and wireframing.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={inter.className}>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem
-          disableTransitionOnChange
-        >
-          {/* Here we are using Supress Hydration Warning in order to not create a waring when SSR and CSR occurs seperately */}
-          <ConvexClientProvider>
-            <Toaster />
-            <ModalProvider />
+      {/* Browser extensions can add attributes to the body before React hydrates. */}
+      <body className={font.className} suppressHydrationWarning>
+        <ClerkProvider appearance={clerkAppearance}>
+          <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
             {children}
             <SpeedInsights />
-          </ConvexClientProvider>
-        </ThemeProvider>
+          </ThemeProvider>
+        </ClerkProvider>
       </body>
     </html>
   );
 }
-
-// 
-
-// Old Deprecated Code Below-----
-
-// import type { Metadata } from "next";
-// // import { Inter } from "next/font/google";
-// import { DM_Sans } from "next/font/google";
-// import "./globals.css";
-// import { ConvexClientProvider } from "@/providers/convex-client-provider";
-
-// import { Toaster } from "@/components/ui/sonner";
-// import { ModalProvider } from "@/providers/modal-provider";
-// import { ThemeProvider } from "@/providers/theme-provider";
-
-// import { SpeedInsights } from "@vercel/speed-insights/next"
-
-// const inter = DM_Sans({ subsets: ["latin"] });
-
-// export const metadata: Metadata = {
-//   title: "COLLAB BOARD",
-//   description: "COLLAB BOARD - Next.js Project by Shivam jha",
-// };
-
-// export default function RootLayout({
-//   children,
-// }: Readonly<{
-//   children: React.ReactNode;
-// }>) {
-//   return (
-//     <html lang="en">
-//       <body className={inter.className} suppressHydrationWarning>
-//         <ThemeProvider
-//           attribute="class"
-//           defaultTheme="dark"
-//           enableSystem
-//           disableTransitionOnChange
-//         >
-//           {/* Here we are using Supress Hydration Warning in order to not create a waring when SSR and CSR occurs seperately */}
-//           <ConvexClientProvider>
-//             <Toaster />
-//             <ModalProvider />
-//             {children}
-//             <SpeedInsights />
-//           </ConvexClientProvider>
-//         </ThemeProvider>
-//       </body>
-//     </html>
-//   );
-// }
-
-
-// Guide me for fix 1

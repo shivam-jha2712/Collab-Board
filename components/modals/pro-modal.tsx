@@ -4,7 +4,6 @@
 "use client";
 
 import Image from "next/image";
-import { Poppins } from "next/font/google";
 import { useAction } from "convex/react";
 import { useState } from "react";
 import { useOrganization } from "@clerk/nextjs";
@@ -14,14 +13,8 @@ import {
   DialogContent,
 } from "@/components/ui/dialog";
 import { useProModal } from "@/store/use-pro-modals";
-import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { api } from "@/convex/_generated/api";
-
-const font = Poppins({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"]
-})
 
 export const ProModal = () => {
   const { isOpen, onClose } = useProModal();
@@ -60,7 +53,7 @@ export const ProModal = () => {
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="max-w-[540px] p-0 overflow-hidden">
-        <div className="aspect-video relative flex items-center justify-center">
+        <div className="relative flex aspect-video items-center justify-center bg-muted">
           <Image
             src="/pro.svg"
             alt="Pro Modal"
@@ -73,16 +66,13 @@ export const ProModal = () => {
             }
           />
         </div>
-        <div className={cn(
-          "text-neutral-400 mx-auto space-y-6 p-6",
-          font.className,
-        )}>
-          <h2 className="font-medium text-lg">
-            Upgrade to the Pro Plan to access this feature.🚀
+        <div className="space-y-5 p-6 text-foreground">
+          <h2 className="text-lg font-bold">
+            Upgrade to Pro to access this feature.
           </h2>
 
           <div className="pl-3">
-            <ul className="text-[11px] space-y-1 list-disc">
+            <ul className="space-y-1 list-disc text-sm text-muted-foreground">
               <li>Unlimited Boards</li>
               <li>Unlimited Organization</li>
               <li>Unlimited Tools</li>

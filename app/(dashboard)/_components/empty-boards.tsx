@@ -44,24 +44,24 @@ export const EmptyBoards = () => {
         toast.success("Board Created");
         router.push(`/board/${id}`);
       })
-      .catch(() => toast.error("Failed to Create Board! Please Try Again"));
+      .catch(() => toast.error("Failed to Create board Please Try Again"));
   };
 
   // Render the UI for empty boards with option to create a new board
   return (
-    <div className="h-full flex flex-col items-center justify-center mt-20">
+    <div className="workspace-empty">
       {/* Image representing empty state for boards */}
       <Image src="/note.svg" alt="Empty Boards" height={120} width={120} />
       {/* Title indicating empty state */}
-      <h2 className="text-2xl font-semibold mt-6">No Boards Present!</h2>
+      <h2 className="text-2xl font-semibold mt-6">Start with a board</h2>
       {/* Description guiding users to create a new board */}
       <p className="text-muted-foreground text-sm mt-2">
-        Try Creating a New Board!
+        Create a board to give your team a shared canvas.
       </p>
       {/* Button for triggering board creation */}
       <div className="mt-6">
         <Button disabled={pending} onClick={onClick} size="lg">
-          Create Board!
+          Create board
         </Button>
       </div>
     </div>

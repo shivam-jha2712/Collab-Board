@@ -20,9 +20,9 @@ export const NewButton = () => {
             sideOffset={18}
           >
             {/* Button triggering the dialog */}
-            <button className="bg-white/25 h-full w-full rounded-md flex items-center justify-center opacity-60 hover:opacity-100 transition">
+            <button aria-label="Create organization" className="flex h-full w-full items-center justify-center rounded-lg border border-dashed text-primary transition-colors hover:bg-accent">
               {/* Plus icon for visual representation */}
-              <Plus className="text-white"></Plus>
+              <Plus className="h-5 w-5"></Plus>
             </button>
           </Hint>
         </div>

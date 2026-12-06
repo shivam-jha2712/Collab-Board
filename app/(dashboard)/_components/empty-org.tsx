@@ -10,14 +10,14 @@ import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog"; /
 export const EmptyOrg = () => {
   return (
     // Container for the empty organization UI with flex layout
-    <div className="h-full flex flex-col items-center justify-center">
+    <div className="workspace-empty">
       {/* Image representing an empty state */}
       <Image src="/elements.svg" alt="Empty" height={200} width={200} />
       {/* Title indicating the empty state */}
-      <h2 className="text-2xl font-semibold mt-6">Welcome to Collab Board!</h2>
+      <h2 className="text-2xl font-semibold mt-6">Set up your workspace</h2>
       {/* Description guiding users to create an organization */}
       <p className="text-muted-foreground text-sm mt-2">
-        Create an Organization to get Started
+        Create an organization to organize boards and invite teammates.
       </p>
       {/* Button to trigger organization creation */}
       <div className="mt-6">
@@ -26,7 +26,7 @@ export const EmptyOrg = () => {
           {/* Dialog trigger component (asChild) */}
           <DialogTrigger asChild>
             {/* Button component for triggering the dialog */}
-            <Button size="lg">Create an Organization</Button>
+            <Button size="lg">Create organization</Button>
           </DialogTrigger>
           {/* Dialog content for organization creation */}
           <DialogContent className="p-0 bg-transparent border-none max-w-[480px]">

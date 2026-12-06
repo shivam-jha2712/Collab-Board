@@ -24,7 +24,7 @@ export const List = () => {
 
   // Render a list of organization names
   return (
-    <ul className="space-y-4">
+    <ul className="space-y-2">
       {/* Map through user memberships and render each organization name */}
       {userMemberships.data?.map((mem) => (
         <Item

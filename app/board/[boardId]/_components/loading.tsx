@@ -1,18 +1,20 @@
-// "use client";
 import { Loader } from "lucide-react";
 import { InfoSkeleton } from "./info";
 import { ParticipantsSkeleton } from "./participants";
 import { ToolbarSkeleton } from "./toolbar";
 
-export const Loading = () => {
+export function Loading() {
   return (
-    <main className="h-full w-full relative bg-neutral-100 touch-none flex items-center justify-center dark:text-black">
-      <Loader className="h-6 w-6 text-muted-foreground animate-spin" />
-      <InfoSkeleton />
-      <ParticipantsSkeleton />
+    <main className="editor-canvas relative grid h-full w-full place-items-center overflow-hidden" aria-busy="true">
+      <div className="absolute inset-x-2 top-2 flex justify-between gap-2 sm:inset-x-4 sm:top-4">
+        <InfoSkeleton />
+        <ParticipantsSkeleton />
+      </div>
       <ToolbarSkeleton />
+      <div role="status" className="editor-panel flex items-center gap-2 px-4 py-3 text-sm">
+        <Loader aria-hidden="true" className="h-4 w-4 animate-spin text-primary" />
+        Loading board
+      </div>
     </main>
   );
-};
-
-// Whenever you are importing a Client component like a Info.skeleton or Toolbar.skeleton you can not import it in a destructured format in a server component because it might break the app thus to avoid it we need to mark it as client component as well
+}

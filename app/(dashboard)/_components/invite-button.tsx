@@ -16,10 +16,10 @@ export const InviteButton = () => {
       {/* Dialog trigger component (asChild) */}
       <DialogTrigger asChild>
         {/* Button component for the invite button */}
-        <Button variant="outline">
+        <Button variant="outline" aria-label="Invite members" className="gap-2 px-2.5 sm:px-3">
           {/* Plus icon for the invite button */}
-          <Plus className="h-4 w-4 mr-2" />
-          Invite Members
+          <Plus aria-hidden="true" className="h-4 w-4" />
+          <span className="hidden lg:inline">Invite members</span>
         </Button>
       </DialogTrigger>
       {/* Dialog content for organization profile details */}

@@ -1,15 +1,10 @@
-import Image from "next/image";
+import { Layers } from "lucide-react";
 
-export const Loading = () => {
+export function Loading() {
   return (
-    <div className="h-full w-full flex flex-col justify-center items-center">
-      <Image
-        src="/logo.svg"
-        alt="Logo"
-        width={180}
-        height={120}
-        className="animate-pulse duration-700 dark:invert"
-      ></Image>
+    <div role="status" className="flex h-full items-center justify-center gap-3 bg-background text-sm font-semibold text-muted-foreground">
+      <Layers aria-hidden="true" className="h-6 w-6 animate-pulse text-primary" />
+      Loading workspace
     </div>
   );
-};
+}

@@ -18,8 +18,8 @@ const buttonVariants = cva(
           "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
-        board: "hover:bg-slate-500/20 hover: text-slate-800 dark:text-white",
-        boardActive : "bg-slate-500/20 text-slate-800 dark:text-white"
+        board: "text-foreground hover:bg-accent hover:text-accent-foreground",
+        boardActive : "bg-accent text-accent-foreground ring-1 ring-inset ring-primary/40"
       },
       size: {
         default: "h-10 px-4 py-2",

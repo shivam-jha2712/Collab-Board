@@ -40,29 +40,32 @@ export const Footer = ({
   };
 
   return (
-    <div className="relative bg-white p-3">
+    <div className="relative border-t px-4 py-3 pr-12">
       {" "}
       {/* Footer container */}
-      <p className="text-[13px] truncate max-w-[calc(100%-20px)]">
+      <p className="truncate text-sm font-bold text-card-foreground">
         {title} {/* Displaying the title */}
       </p>
       {/* Displaying author label and creation date label */}
-      <p className="opacity-0 group-hover:opacity-100 transition-opacity text-[11px] text-muted-foreground truncate">
+      <p className="mt-1 truncate text-xs text-muted-foreground">
         {authorLabel}, {createdAtLabel}
       </p>
       {/* Button for marking as favorite */}
       <button
+        type="button"
+        aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
+        aria-pressed={isFavorite}
         disabled={disabled} // Disabling the button if disabled prop is true
         onClick={handleClick} // Handling click event with handleClick function
         className={cn(
-          "opacity-0 group-hover:opacity-100 transition absolute top-3 right-3 text-muted-foreground hover:text-yellow-300", // Conditional styling for button visibility
+          "absolute right-2 top-2 z-20 grid h-9 w-9 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-primary", // Conditional styling for button visibility
           disabled && "cursor-not-allowed opacity-75" // Conditional styling for button disabled state
         )}
       >
         <Star
           className={cn(
             "h-4 w-4", // Setting the size of the Star icon
-            isFavorite && "fill-yellow-300 text-yellow-300" // Applying blue color if isFavorite is true
+            isFavorite && "fill-primary text-primary" // Applying blue color if isFavorite is true
           )}
         />
       </button>

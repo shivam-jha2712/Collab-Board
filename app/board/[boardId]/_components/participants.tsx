@@ -11,8 +11,8 @@ export const Participants = () => {
   const currentUser = useSelf();
   const hasMoreUsers = users.length > MAX_SHOWN_OTHER_USERS;
   return (
-    <div className="absolute h-12 top-2 right-2 bg-white rounded-md p-3 flex items-center shadow-md dark:text-white dark:bg-slate-900">
-      <div className="flex gap-x-0">
+    <div className="editor-panel flex h-12 shrink-0 items-center px-1.5 sm:px-3">
+      <div className="flex -space-x-1.5 sm:space-x-0.5">
         {users.slice(0, MAX_SHOWN_OTHER_USERS).map(({ connectionId, info }) => {
           return (
             <UserAvatar
@@ -47,9 +47,6 @@ export const Participants = () => {
 
 export const ParticipantsSkeleton = () => {
   return (
-    <div
-      className="absolute h-12 top-2 right-2 bg-white rounded-md p-3 flex items-center shadow-md w-[100px] dark:text-black
-      "
-    />
+    <div className="editor-panel h-12 w-16 animate-pulse sm:w-24" aria-hidden="true" />
   );
 };

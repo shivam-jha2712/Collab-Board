@@ -34,13 +34,9 @@ export const BoardList = ({ orgId, query }: BoardListProps): JSX.Element => {
   if (data === undefined) {
     return (
       <div>
-        {/* Displaying the header based on the query type */}
-        <h2 className="text-3xl">
-          {query.favorites ? "Favorite Boards" : "Team Boards"}
-        </h2>
 
         {/* Displaying skeleton cards while data is loading */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-5 mt-8 pb-10">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,12rem),1fr))] gap-4">
           <NewBoardButton orgId={orgId} disabled />
           {/* Disabled NewBoardButton */}
           <BoardCard.Skeleton />
@@ -84,13 +80,9 @@ export const BoardList = ({ orgId, query }: BoardListProps): JSX.Element => {
   // If data is available, display the list of boards
   return (
     <div>
-      {/* Displaying the header based on the query type */}
-      <h2 className="text-3xl">
-        {query.favorites ? "Favorite Boards" : "Team Boards"}
-      </h2>
 
       {/* Displaying the list of boards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-5 mt-8 pb-10">
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,12rem),1fr))] gap-4">
         <NewBoardButton orgId={orgId} /> {/* Enabled NewBoardButton */}
         {/* Mapping through the data to render BoardCard components */}
         {data?.map((board) => (

@@ -9,9 +9,7 @@ interface ColorPickerProps {
 
 export const ColorPicker = ({ onChange }: ColorPickerProps) => {
   return (
-    // <div className="absolute top-[93%] -translate-x-[-25%] 
-    // flex flex-wrap gap-2 items-center max-w-[1000px] pr-2 mr-2">
-    <div className="absolute top-[93%] left-1/2 transform -translate-x-1/2 flex  gap-2 items-center max-w-[1400px] pr-2 mr-2">
+    <div role="group" aria-label="Canvas colors" className="editor-panel absolute bottom-2 left-1/2 z-10 flex w-max max-w-[calc(100%-7rem)] -translate-x-1/2 gap-1.5 overflow-x-auto p-2 lg:bottom-4 lg:max-w-[calc(100%-24rem)]">
       <ColorButton color={{ r: 0, g: 0, b: 0 }} onClick={onChange} />
       <ColorButton color={{ r: 128, g: 128, b: 128 }} onClick={onChange} />
       <ColorButton color={{ r: 192, g: 192, b: 192 }} onClick={onChange} />
@@ -49,11 +47,13 @@ interface ColorButtonProps {
 const ColorButton = ({ onClick, color }: ColorButtonProps) => {
   return (
     <button
-      className="w-8 h-8 items-center flex justify-center hover:opacity-75 transition"
+      type="button"
+      aria-label={colorToCss(color)}
+      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md transition-opacity hover:opacity-75 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
       onClick={() => onClick(color)}
     >
       <div
-        className="h-8 w-8 rounded-md border border-neutral-300"
+        className="h-full w-full rounded-md border"
         style={{ background: colorToCss(color) }}
       />
     </button>

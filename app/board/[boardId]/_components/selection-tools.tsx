@@ -91,7 +91,7 @@ export const SelectionTools = memo(
 
     return (
       <div
-        className="absolute p-3 rounded-xl bg-white shadow-sm border flex select-none"
+        className="editor-panel absolute z-10 flex select-none p-2"
         style={{
           transform: `translate(
             calc(${x}px - 50%),
@@ -104,7 +104,7 @@ export const SelectionTools = memo(
         <div className="flex flex-col gap-y-0.5">
           <Hint label="Bring to Front">
             <Button
-              className="dark:invert"
+              className="h-4 w-4"
               variant="board"
               size="icon"
               onClick={moveToFront}
@@ -114,7 +114,7 @@ export const SelectionTools = memo(
           </Hint>
           <Hint label="Send to Back">
             <Button
-              className="dark:invert"
+              className="h-4 w-4"
               variant="board"
               size="icon"
               onClick={moveToBack}
@@ -124,10 +124,10 @@ export const SelectionTools = memo(
           </Hint>
         </div>
 
-        <div className="flex items-center pl-2 ml-2 border-l border-neutral-200">
+        <div className="flex items-center pl-2 ml-2 border-l border-border">
           <Hint label="Delete">
             <Button
-              className="dark:invert"
+              className="h-4 w-4"
               variant="board"
               size="icon"
               onClick={deleteLayers}

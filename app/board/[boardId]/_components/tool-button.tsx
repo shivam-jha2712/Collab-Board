@@ -23,12 +23,15 @@ export const ToolButton = ({
   return (
     <Hint label={label} side="right" sideOffset={14}>
       <Button
+        aria-label={label}
+        aria-pressed={isActive}
+        className="h-8 w-8 sm:h-9 sm:w-9"
         disabled={isDisabled}
         onClick={onClick}
         size="icon"
         variant={isActive ? "boardActive" : "board"}
       >
-        <Icon />
+        <Icon aria-hidden="true" className="h-4 w-4" />
       </Button>
     </Hint>
   );

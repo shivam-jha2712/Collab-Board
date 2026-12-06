@@ -3,7 +3,7 @@ import { NewButton } from "./new-button";
 
 export const Sidebar = () => {
   return (
-    <aside className="fixed z-[1] left-0 bg-slate-900 h-full w-[60px] flex p-3 flex-col gap-y-4 text-white">
+    <aside aria-label="Organization shortcuts" className="hidden self-start rounded-xl border bg-card p-1.5 lg:flex lg:flex-col lg:gap-3">
       {/*bg-blue-950  bg-black bg-opacity-95*/}
       <List /> {/*List of Orgs created */}
       <NewButton /> {/*Button to create Orgs */}

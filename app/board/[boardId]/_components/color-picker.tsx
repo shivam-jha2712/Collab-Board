@@ -9,7 +9,7 @@ interface ColorPickerProps {
 
 export const ColorPicker = ({ onChange }: ColorPickerProps) => {
   return (
-    <div className="flex flex-wrap gap-2 items-center max-w-[164px] pr-2 mr-2 border-r border-neutral-200">
+    <div className="flex flex-wrap gap-2 items-center max-w-[164px] pr-2 mr-2 border-r border-border">
       <ColorButton
         color={{
           r: 243,
@@ -91,7 +91,7 @@ const ColorButton = ({ onClick, color }: ColorButtonProps) => {
       onClick={() => onClick(color)}
     >
       <div
-        className="h-8 w-8 rounded-md border border-neutral-300"
+        className="h-8 w-8 rounded-md border border-border"
         style={{ background: colorToCss(color) }}
       />
     </button>

@@ -15,6 +15,7 @@ import { api } from "@/convex/_generated/api";
 
 import { Footer } from "./footer";
 import { Overlay } from "./overlay";
+
 import { toast } from "sonner";
 
 // Defining props for the BoardCard component
@@ -65,46 +66,36 @@ export const BoardCard = ({
     }
   };
   return (
-    // Link to navigate to the board's details page
-    <Link href={`/board/${id}`}>
-      {/* Container for the board card */}
-      <div className="group aspect-[100/127] border rounded-lg flex flex-col justify-between overflow-hidden">
-        {/* Container for the board image */}
-        <div className="relative flex-1 bg-amber-50">
-          {/* Rendering the board image */}
-          <Image src={imageUrl} alt={title} fill className="object-fit" />
-          {/* The overlay is the grey veil on the card present on Hover*/}
-          <Overlay />
-
-          {/* The Actions is responsibe for the delete, rename, favoruriting and other functions of the card  */}
-          <Actions id={id} title={title} side="right">
-            <button className="absolute top-1 right-1 opacity-0 group-hover:opacity-100 transition-opacity px-3 py-2 outline-none:">
-              <MoreHorizontal className="text-white opacity-75 hover:opacity-100 transition-opacity" />
-            </button>
-          </Actions>
-        </div>
-        <Footer
-          isFavorite={isFavorite}
-          title={
-            <span
-              style={{  fontSize: "13px", color: "black" }}
-            >
-              {title}
-            </span>
-          }
-          authorLabel={authorLabel}
-          createdAtLabel={createdAtLabel}
-          onClick={toggleFavorite}
-          disabled={pendingFavorite || pendingUnfavorite}
-        />
+    <article className="group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border bg-card shadow-sm transition-colors hover:border-primary/60">
+      <Link
+        href={`/board/${id}`}
+        aria-label={`Open ${title}`}
+        className="absolute inset-0 z-10 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+      />
+      <div className="relative aspect-[16/10] overflow-hidden bg-muted">
+        <Image src={imageUrl} alt="" fill sizes="(max-width: 640px) 100vw, 280px" className="object-cover transition-transform group-hover:scale-105 motion-reduce:transform-none" />
+        <Overlay />
+        <Actions id={id} title={title} side="bottom">
+          <button type="button" aria-label={`Actions for ${title}`} className="absolute right-2 top-2 z-20 grid h-9 w-9 place-items-center rounded-full border bg-card text-card-foreground shadow-sm hover:bg-accent">
+            <MoreHorizontal aria-hidden="true" className="h-5 w-5" />
+          </button>
+        </Actions>
       </div>
-    </Link>
+      <Footer
+        title={title}
+        isFavorite={isFavorite}
+        authorLabel={authorLabel}
+        createdAtLabel={createdAtLabel}
+        onClick={toggleFavorite}
+        disabled={pendingFavorite || pendingUnfavorite}
+      />
+    </article>
   );
 };
 
 BoardCard.Skeleton = function BoardCardSkeleton() {
   return (
-    <div className=" aspect-[100/127]  rounded-lg  justify-between overflow-hidden">
+    <div className="aspect-[4/3] overflow-hidden rounded-2xl border">
       <Skeleton className="h-full w-full" />
     </div>
   );

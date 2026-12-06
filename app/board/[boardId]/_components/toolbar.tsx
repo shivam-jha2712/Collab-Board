@@ -32,8 +32,8 @@ export const Toolbar = ({
   canRedo,
 }: ToolbarProps) => {
   return (
-    <div className="absolute top-[50%] -translate-y-[50%] left-2 flex flex-col gap-y-4 dark:text-black">
-      <div className="bg-white rounded-md p-1.5 flex gap-y-3 flex-col items-center shadow-md dark:text-white dark:bg-slate-900">
+    <div className="absolute left-2 top-1/2 z-10 flex max-h-[calc(100%-8rem)] -translate-y-1/2 flex-col gap-2 overflow-y-auto rounded-xl sm:left-4">
+      <div className="editor-panel flex flex-col items-center gap-0.5 p-1">
         {/* <Pencil />
         <Square />
         <Circle />
@@ -126,7 +126,7 @@ export const Toolbar = ({
           isActive={canvasState.mode === CanvasMode.Eraser }
         />
       </div>
-      <div className="bg-white rounded-md p-1.5 flex gap-y-3 flex-col items-center shadow-md dark:text-white dark:bg-slate-900">
+      <div className="editor-panel flex flex-col items-center gap-0.5 p-1">
         {/* The Undo and Redo will only be active once we have some history on the board or else it won't be working */}
         <ToolButton
           label="Undo - Ctrl + z"
@@ -147,9 +147,6 @@ export const Toolbar = ({
 
 export const ToolbarSkeleton = () => {
   return (
-    <div
-      className="absolute top-[50%] -translate-y-[50%] left-2 flex flex-col gap-y-4 bg-white h-[360px] w-[52px] shadow-md rounded-md
-    "
-    />
+    <div className="editor-panel absolute left-2 top-1/2 h-64 w-11 -translate-y-1/2 animate-pulse sm:left-4" aria-hidden="true" />
   );
 };

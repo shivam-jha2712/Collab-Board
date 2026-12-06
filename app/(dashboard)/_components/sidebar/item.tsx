@@ -37,21 +37,22 @@ export const Item = ({ id, name, imageUrl }: ItemProps) => {
   };
 
   return (
-    <div className="aspect-square relative">
+    <li className="aspect-square">
       {/* Displaying the item's image */}
       <Hint label={name} side="right" align="start" sideOffset={18}>
-        <Image
-          fill
-          alt={name}
-          src={imageUrl}
+        <button
+          type="button"
+          aria-label={name}
+          aria-pressed={isActive}
           onClick={onClick}
-          // Applying classNames based on conditions using 'classnames' library
           className={cn(
-            "rounded-md cursor-pointer opacity-75 hover:opacity-100 transition",
-            isActive && "opacity-100" // Conditionally applying className based on 'isActive'
+            "relative block h-full w-full overflow-hidden rounded-lg ring-offset-2 ring-offset-card transition-opacity hover:opacity-100",
+            isActive ? "ring-2 ring-primary" : "opacity-75"
           )}
-        />
+        >
+          <Image fill alt="" src={imageUrl} sizes="44px" className="object-cover" />
+        </button>
       </Hint>
-    </div>
+    </li>
   );
 };

@@ -52,15 +52,14 @@ export const NewBoardButton = ({
       disabled={pending || disabled} // Disabling the button if there's a pending mutation or if explicitly disabled
       onClick={onClick} // Handling click event with onClick function
       className={cn(
-        "col-span-1 aspect-[100/127] bg-slate-600 rounded-lg hover:bg-slate-800 flex flex-col items-center justify-center py-6",
+        "flex min-h-48 flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-primary/50 bg-accent/30 px-4 py-6 text-primary transition-colors enabled:hover:bg-accent",
         (pending || disabled) &&
-          "opacity-75 hover:bg-slate-600 cursor-not-allowed" // Applying conditional styles based on pending or disabled state
+          "cursor-not-allowed opacity-60" // Applying conditional styles based on pending or disabled state
       )}
     >
-      <div />
-      <Plus className="h-12 w-12 text-white stroke-1" />{" "}
+      <Plus aria-hidden="true" className="h-10 w-10 rounded-xl bg-accent p-2" />{" "}
       {/* Plus icon for visual representation */}
-      <p className="text-sm text-white font-light">New Board</p>{" "}
+      <p className="text-sm font-bold">New board</p>{" "}
       {/* Text label for the button */}
     </button>
   );
